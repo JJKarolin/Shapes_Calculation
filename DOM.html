@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shapes Calculator</title>
+    <!-- <link rel="icon" href="./download.png"> -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+       
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+           <div class="col-12 col-md-6 col-lg-6">
+              <div class="card shadow-lg">
+                 <div class="card-body"> 
+                       <form action="">
+                        <div class="container"> 
+                           <div class="row">
+                             <div class="col-12 col-md-12 col-lg-12 mb-4">
+                                 <div class="row mt-2">
+                                    <div class="col-12 col-md-12 col-lg-12">
+                                       <label for="" class="form-label">Area of Circle Calculation</label>
+                                    </div> 
+                                 </div> 
+                                 <div class="row mt-2">
+                                    <div class="col-12 col-md-2 col-lg-2">
+                                       <label for="" class="form-label">Radius</label>
+                                    </div>
+                                    <div class="col-9 col-md-8 col-lg-8">
+                                       <input type="text" class="form-control" id="radius">
+                                    </div> 
+                                    <div class="col-2 col-md-2 col-lg-2">
+                                       <button type="button" class="btn btn-primary" onclick="getRadius()">Submit</button>
+                                    </div>    
+                                 </div>  
+                                 <div class="row mt-2">
+                                    <div class="col-12 col-md-12 col-lg-12"> 
+                                       <label for="" class="form-label" id="result"></label>
+                                    </div> 
+                                 </div>      
+                             </div> 
+                           </div> 
+                        </div> 
+                       </form>
+                 </div>
+              </div>
+           </div> 
+        </div>
+         <div class="row justify-content-center mt-2">
+           <div class="col-12 col-md-6 col-lg-6">
+              <div class="card shadow-lg">
+                 <div class="card-body"> 
+                       <form action="">
+                        <div class="container"> 
+                           <div class="row">
+                             <div class="col-12 col-md-12 col-lg-12 mb-4">
+                                 <div class="row mt-2">
+                                    <div class="col-12 col-md-12 col-lg-12">
+                                       <label for="" class="form-label">Area of Triangle</label>
+                                    </div> 
+                                 </div> 
+                                 <div class="row mt-2">
+                                    <div class="col-12 col-md-2 col-lg-2">
+                                       <label for="" class="form-label">Triangle</label>
+                                    </div>
+                                    <div class="col-9 col-md-4 col-lg-4">
+                                       <input type="text" class="form-control" id="base" placeholder="Base value">
+                                    </div> 
+                                     <div class="col-9 col-md-4 col-lg-4">
+                                       <input type="text" class="form-control" id="height" placeholder="height value">
+                                    </div> 
+                                    <div class="col-2 col-md-2 col-lg-2">
+                                       <button type="button" class="btn btn-primary" onclick="gettriangle()">Submit</button>
+                                    </div>    
+                                 </div>  
+                                 <div class="row mt-2">
+                                    <div class="col-12 col-md-12 col-lg-12"> 
+                                       <label for="" class="form-label" id="result1"></label>
+                                    </div> 
+                                 </div>      
+                             </div> 
+                           </div> 
+                        </div> 
+                       </form>
+                 </div>
+              </div>
+           </div> 
+        </div>
+         <div class="row justify-content-center mt-2">
+           <div class="col-12 col-md-6 col-lg-6">
+              <div class="card shadow-lg">
+                 <div class="card-body"> 
+                       <form action="">
+                        <div class="container"> 
+                           <div class="row">
+                             <div class="col-12 col-md-12 col-lg-12 mb-4">
+                                 <div class="row mt-2">
+                                    <div class="col-12 col-md-12 col-lg-12">
+                                       <label for="" class="form-label">Area of Rectangle</label>
+                                    </div> 
+                                 </div> 
+                                 <div class="row mt-2">
+                                    <div class="col-12 col-md-2 col-lg-2">
+                                       <label for="" class="form-label">Rectangle</label>
+                                    </div>
+                                    <div class="col-9 col-md-4 col-lg-4">
+                                       <input type="text" class="form-control" id="base" placeholder="Base value">
+                                    </div> 
+                                     <div class="col-9 col-md-4 col-lg-4">
+                                       <input type="text" class="form-control" id="height" placeholder="height value">
+                                    </div> 
+                                    <div class="col-2 col-md-2 col-lg-2">
+                                       <button type="button" class="btn btn-primary" onclick="gettriangle()">Submit</button>
+                                    </div>    
+                                 </div>  
+                                 <div class="row mt-2">
+                                    <div class="col-12 col-md-12 col-lg-12"> 
+                                       <label for="" class="form-label" id="result1"></label>
+                                    </div> 
+                                 </div>      
+                             </div> 
+                           </div> 
+                        </div> 
+                       </form>
+                 </div>
+              </div>
+           </div> 
+        </div>
+    </div>
+    <script> 
+        const getRadius = () => { 
+            let r = parseFloat(document.getElementById("radius").value);   
+            if(isNaN(r) || r <= 0 || r == "")
+            {
+                document.getElementById("result").textContent = "Please enter a valid radius!";
+                document.getElementById("result").style.color = "red"
+                return
+            }
+            let pi = 3.14
+            let Area = pi * Math.pow(r,2);
+            document.getElementById("result").innerHTML = `Area : <span style ="color:green;font-weight:bold">${Area.toFixed(2)}</span>`
+            // document.getElementById("result").style.color = "black"
+        }  
+    </script> 
+    <script>
+          const gettriangle = () => {
+            let t = parseFloat(document.getElementById("base").value);
+            let h = parseFloat(document.getElementById("height").value);
+            if(isNaN(t) || t <= 0 || t == "")
+            {
+                document.getElementById('result1').textContent = "Please enter a value!"
+                document.getElementById("result1").style.color = "red"
+                return
+            }
+            else  if(isNaN(h) || h <= 0 || h == "")
+            {
+                document.getElementById('result1').textContent = "Please enter a value!"
+                document.getElementById("result1").style.color = "red"
+                return
+            }
+
+            let Area1 = t * h / 2
+            document.getElementById("result1").innerHTML = `Area : <span style ="color:green;font-weight:bold">${Area1.toFixed(2)}</span>`
+           alert(Area1)
+        }
+    </script>
+</body>
+</html>
